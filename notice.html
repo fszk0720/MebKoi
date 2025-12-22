@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>告知画像を作る</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="notice.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <h1 class="page-title">告知画像を作る</h1>
+
+  <div class="notice-ui">
+    <div class="notice-ui-row">
+      <div>
+        <div>サークル名：<span id="uiCircleName">-</span></div>
+        <div>PN：<span id="uiPn">-</span></div>
+        <div>スペース番号：<span id="uiSpace">-</span></div>
+      </div>
+    </div>
+
+    <div class="notice-ui-row">
+      <label for="noticeImageInput">サークルカットをアップロード</label><br />
+      <input type="file" id="noticeImageInput" accept="image/*" />
+    </div>
+
+    <div class="notice-ui-row">
+      <label for="freeText">フリースペース（任意）</label><br />
+      <textarea id="freeText" placeholder="空白でもOK" rows="4"></textarea>
+    </div>
+
+    <div class="notice-ui-row">
+      <button id="generateNoticeBtn">告知画像を作る</button>
+    </div>
+  </div>
+
+  <!-- ✅ キャプチャ対象 -->
+  <div id="templateNotice" class="notice-template-card" style="display:none;">
+    <div class="notice-template-inner">
+
+      <!-- ✅ 上段 -->
+      <div class="notice-header-row">
+        <img src="logo.png" alt="logo" class="notice-logo" />
+
+        <div class="notice-header-text">
+          <p>年末年始年越し</p>
+          <p>父氷WEBオンリーイベント</p>
+          <p>in とらのあなマルシェ</p>
+        </div>
+
+        <div class="notice-right-info">
+          <div class="notice-info-horizontal">
+            <div class="notice-info-block">
+              <div class="notice-label">サークル名 / PN</div>
+              <div class="notice-value" id="tplNoticeCirclePN"></div>
+            </div>
+
+            <div class="notice-info-block">
+              <div class="notice-label">スペース番号</div>
+              <div class="notice-value" id="tplNoticeSpace"></div>
+            </div>
+
+            <div class="notice-vertical-text">告知用</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ 中段（島表 ←→ 画像） -->
+      <div class="notice-main-row">
+
+        <!-- ✅ 島表 -->
+        <div class="notice-island-block">
+          <div class="notice-island-title">サークル島「あ〜お」</div>
+          <div id="tplNoticeIsland" class="notice-grid-island"></div>
+        </div>
+
+        <!-- ✅ 右：アップロード画像 -->
+        <div class="notice-image-block">
+          <img id="tplNoticeImage" alt="notice" />
+        </div>
+      </div>
+
+      <!-- ✅ 下段：フリースペース -->
+      <div class="notice-free-block">
+        <div class="notice-free-title">フリースペース：</div>
+        <div id="tplFreeText" class="notice-free-content"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ プレビュー -->
+  <div id="previewModal" class="preview-modal" style="display:none;">
+    <div class="preview-content">
+      <img id="previewImage" alt="preview" />
+      <div class="preview-buttons">
+        <button id="saveImageBtn">保存する</button>
+        <button id="cancelPreviewBtn">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="notice.js"></script>
+</body>
+</html>

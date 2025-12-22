@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サークル検索</title>
+
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>サークル検索</h1>
+
+  <img src="logo.png" alt="ロゴ" class="logo-image" />
+
+  <div class="search-area">
+    <input type="text" id="searchBox" placeholder="サークル名 または PN を入力" />
+    <button id="searchBtn">検索</button>
+    <button id="clearBtn">クリア</button>
+  </div>
+
+  <div id="resultCard" class="result-card" style="display:none;">
+    <div class="card-content">
+      <p class="card-label">スペース番号／PN</p>
+      <p class="card-pn" id="cardPN"></p>
+
+      <p class="card-label">スペース番号</p>
+      <p class="card-number" id="cardNumber"></p>
+
+      <div id="cardIsland" class="card-island"></div>
+    </div>
+  </div>
+
+  <!-- ✅ 新しいタブを開くボタン -->
+  <button id="openNoticeTabBtn" class="go-notice-btn" style="display:none;">
+    告知画像を作る
+  </button>
+
+  <!-- ✅ 一覧表（既存のまま） -->
+  <h2 class="section-title">あ行</h2>
+  <table>
+    <thead><tr><th>サークル名</th><th>PN</th><th>スペース番号</th></tr></thead>
+    <tbody id="table_a"></tbody>
+  </table>
+
+  <h2 class="section-title">か行</h2>
+  <table>
+    <thead><tr><th>サークル名</th><th>PN</th><th>スペース番号</th></tr></thead>
+    <tbody id="table_k"></tbody>
+  </table>
+
+  <h2 class="section-title">さ行</h2>
+  <table>
+    <thead><tr><th>サークル名</th><th>PN</th><th>スペース番号</th></tr></thead>
+    <tbody id="table_s"></tbody>
+  </table>
+
+  <h2 class="section-title">た行</h2>
+  <table>
+    <thead><tr><th>サークル名</th><th>PN</th><th>スペース番号</th></tr></thead>
+    <tbody id="table_t"></tbody>
+  </table>
+
+  <h2 class="section-title">な行</h2>
+  <table>
+    <thead><tr><th>サークル名</th><th>PN</th><th>スペース番号</th></tr></thead>
+    <tbody id="table_n"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>

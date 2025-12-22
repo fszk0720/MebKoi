@@ -1,0 +1,284 @@
+/* ============================
+   全体
+============================ */
+
+body {
+  font-family: 'Zen Old Mincho', serif;
+  background: #fdfaf6;
+  color: #2e2e2e;
+  margin: 0;
+}
+
+.page-title {
+  margin: 0;
+  padding: 16px 24px;
+  background: #264a6e;
+  color: #fff;
+  font-size: 22px;
+}
+
+/* ============================
+   編集UI
+============================ */
+
+.notice-ui {
+  max-width: 500px;
+  margin: 16px auto 0;
+  padding: 0 16px 16px;
+}
+
+.notice-ui-row {
+  margin-bottom: 12px;
+}
+
+#freeText {
+  width: 100%;
+  max-width: 600px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  font-family: inherit;
+  background: #fff;
+}
+
+/* ============================
+   テンプレ本体（キャプチャ対象）
+============================ */
+
+.notice-template-card {
+  width: 870px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #fffdf7;
+  border: 2px solid #d0b89b;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.notice-template-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================
+   上段
+============================ */
+
+.notice-header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center !important; /* ✅ ロゴの高さに対して文章を上下中央に揃える */
+  gap: 20px;
+}
+
+.notice-logo {
+  width: 110px;
+  height: auto;
+}
+
+.notice-header-text {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.notice-header-text p {
+  margin: 0;
+}
+
+.notice-right-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-info-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.notice-info-block {
+  text-align: center;
+}
+
+.notice-label {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.notice-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.notice-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 18px;
+  letter-spacing: 3px;
+
+  /* ✅ 文字の高さに合わせて縦線を自動フィット */
+  display: inline-flex;
+  align-items: stretch;
+
+  border-left: 2px solid #c94f4f;
+  padding-left: 6px;
+
+  /* ✅ 位置補正（必要最低限） */
+  margin-left: 12px;
+}
+
+/* ============================
+   中段（島表 ←→ 画像）
+============================ */
+
+.notice-main-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end !important; /* ✅ 下揃えに戻す */
+  gap: 32px; /* ← 距離は必要に応じて調整 */
+}
+
+.notice-island-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.notice-island-title {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+/* ============================
+   島表
+   5行 × 2セルブロック × 5
+============================ */
+
+.notice-grid-island {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fdf5e6;
+  padding: 20px 12px;
+  border-radius: 10px;
+  max-width: 500px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.island-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+}
+
+.island-block {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.island-cell {
+  border: 2px solid #264a6e;
+  background: #ffffff;
+  color: #264a6e;
+  border-radius: 4px;
+  width: 34px;
+  padding: 4px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.island-cell.highlight {
+  background: #f7b7b7;
+  color: #000;
+}
+
+/* ============================
+   右側：アップロード画像
+============================ */
+
+.notice-image-block {
+  flex: 0 0 320px;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.notice-image-block img {
+  max-width: 320px;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #d0b89b;
+  background: #ffffff;
+}
+
+/* ============================
+   下段：フリースペース
+============================ */
+
+.notice-free-block {
+  background: #ffffff;
+  border: none;
+  padding: 12px;
+}
+
+.notice-free-title {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.notice-free-content {
+  min-height: 80px;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+/* ============================
+   プレビュー
+============================ */
+
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.preview-content {
+  background: #fffdf7;
+  padding: 16px;
+  border-radius: 10px;
+  max-width: 960px;
+  max-height: 90vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.preview-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}

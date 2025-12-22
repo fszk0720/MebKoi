@@ -1,0 +1,184 @@
+/* ===========================
+   全体
+=========================== */
+
+body {
+  font-family: 'Zen Old Mincho', serif;
+  background: #fdfaf6;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #2e2e2e;
+}
+
+h1 {
+  background: #264a6e;
+  color: #fdfaf6;
+  padding: 25px 0;
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 3px;
+  border-bottom: 4px solid #c94f4f;
+  font-weight: normal;
+}
+
+/* ===========================
+   ロゴ
+=========================== */
+
+.logo-image {
+  width: 140px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+
+/* ===========================
+   検索エリア
+=========================== */
+
+.search-area {
+  margin-top: 20px;
+}
+
+#searchBox {
+  padding: 12px;
+  width: 70%;
+  max-width: 300px;
+  font-size: 18px;
+  border: 2px solid #a3cce9;
+  border-radius: 6px;
+  background: #fff;
+}
+
+#searchBtn,
+#clearBtn {
+  padding: 12px 20px;
+  margin-left: 10px;
+  font-size: 18px;
+  background: #264a6e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#clearBtn {
+  background: #888;
+}
+
+/* ===========================
+   検索結果カード
+=========================== */
+
+.result-card {
+  width: 320px;
+  margin: 25px auto 10px;
+  padding: 20px;
+  background: #fffdf7;
+  border-radius: 8px;
+  border: 2px solid #a3cce9;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card-label {
+  font-size: 16px;
+  color: #264a6e;
+  margin: 4px 0;        /* ✅ 行間詰め */
+  line-height: 1.2;
+}
+
+.card-pn {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 2px 0 10px;
+  line-height: 1.2;
+}
+
+.card-number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #c94f4f;
+  margin-top: 0;        /* ✅ 行間詰め */
+  line-height: 1.2;
+}
+
+/* ===========================
+   カード内の島
+=========================== */
+
+.card-island table {
+  margin: 14px auto 0;
+  border-collapse: collapse;
+}
+
+.card-island td {
+  border: 1px solid #ccc;
+  padding: 4px 6px;
+  width: 48px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.card-island .highlight {
+  background: #f7b7b7;
+  font-weight: bold;
+}
+
+/* ===========================
+   告知画像を作るボタン（中央寄せ）
+=========================== */
+
+.go-notice-btn {
+  display: block;
+  margin: 20px auto 0;   /* ✅ 中央寄せ */
+  padding: 12px 20px;
+  background: #c94f4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===========================
+   一覧表（元のレイアウトを完全再現）
+=========================== */
+
+.section-title {
+  margin-top: 40px;
+  margin-bottom: 10px;
+  font-size: 22px;
+  color: #264a6e;
+  line-height: 1.2;
+}
+
+table {
+  width: 90%;
+  margin: 10px auto 30px;
+  border-collapse: collapse;
+  background: #fffdf7;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+th {
+  background: #264a6e;
+  color: #fffdf7;
+  padding: 10px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  font-weight: normal;
+}
+
+td {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 6px 8px;     /* ✅ 行間詰め */
+  font-size: 16px;
+  line-height: 1.3;     /* ✅ 行間詰め */
+}
+
+tr:nth-child(even) {
+  background: #f5f9fc;
+}
