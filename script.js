@@ -17,7 +17,7 @@ const clearBtn = document.getElementById("clearBtn");
 const resultCard = document.getElementById("resultCard");
 const cardPN = document.getElementById("cardPN");
 const cardNumber = document.getElementById("cardNumber");
-const cardIsland = document.getElementById("cardIsland");
+
 
 
 /* ===========================
@@ -55,79 +55,9 @@ fetch("circle.csv")
     renderTables();
   });
 
-/* ===========================
-   島セット
-=========================== */
-
-const islandSets = {
-  "あ": ["あ","い","う","え","お"],
-  "か": ["か","き","く","け","こ"],
-  "さ": ["さ","し","す","せ","そ"],
-  "た": ["た","ち","つ","て","と"],
-  "な": ["な","に","ぬ","ね","の"],
-  "は": ["は","ひ","ふ","へ","ほ"],
-  "ま": ["ま","み","む","め","も"],
-  "や": ["や","ゆ","よ"],
-  "ら": ["ら","り","る","れ","ろ"],
-  "わ": ["わ","を","ん"]
-};
-
-const headToIslandKey = {
-  "あ":"あ","い":"あ","う":"あ","え":"あ","お":"あ",
-  "か":"か","き":"か","く":"か","け":"か","こ":"か",
-  "さ":"さ","し":"さ","す":"さ","せ":"さ","そ":"さ",
-  "た":"た","ち":"た","つ":"た","て":"た","と":"た",
-  "な":"な","に":"な","ぬ":"な","ね":"な","の":"な",
-  "は":"は","ひ":"は","ふ":"は","へ":"は","ほ":"は",
-  "ま":"ま","み":"ま","む":"ま","め":"ま","も":"ま",
-  "や":"や","ゆ":"や","よ":"や",
-  "ら":"ら","り":"ら","る":"ら","れ":"ら","ろ":"ら",
-  "わ":"わ","を":"わ","ん":"わ"
-};
-
-function detectRow(number) {
-  return islandSets[headToIslandKey[number[0]]] || null;
-}
-
-/* ===========================
-   島描画（2列ずつ・逆順 お→あ）
-=========================== */
-
-function renderIsland(container, rowSet, highlight) {
-  container.innerHTML = "";
-  if (!rowSet) return;
-
-  // ★ 逆順（お → あ）
-  const reversed = [...rowSet].reverse();
-
-  const table = document.createElement("table");
-
-  // 10→8→6→4→2 の順で2つずつ
-  for (let i = 10; i >= 1; i -= 2) {
-    const tr = document.createElement("tr");
-
-    reversed.forEach(kana => {
-      const code1 = kana + String(i).padStart(2, "0");
-      const code2 = kana + String(i - 1).padStart(2, "0");
-
-      const td1 = document.createElement("td");
-      const td2 = document.createElement("td");
-
-      td1.textContent = code1;
-      td2.textContent = code2;
-
-      if (code1 === highlight) td1.classList.add("highlight");
-      if (code2 === highlight) td2.classList.add("highlight");
-
-      tr.appendChild(td1);
-      tr.appendChild(td2);
-    });
-
-    table.appendChild(tr);
-  }
-
-  container.appendChild(table);
-}
+const headToIslandKey = {};
+const kanaRows = {"あ":"あいうえお","か":"かきくけこ","さ":"さしすせそ","た":"たちつてと","な":"なにぬねの","は":"はひふへほ","ま":"まみむめも","や":"やゆよ","ら":"らりるれろ","わ":"わをん"};
+Object.entries(kanaRows).forEach(([key, chars]) => { for (const char of chars) headToIslandKey[char] = key; });
 
 /* ===========================
    一覧表描画
@@ -161,22 +91,15 @@ function doSearch() {
  if (!keyword) { resultCard.style.display = "none"; return; }
  const found = circleData.find(item => item.circle.toLowerCase().includes(keyword) || item.pn.toLowerCase().includes(keyword));
  if (found) {
-  const normalized = normalizeNumber(found.number);
   cardPN.textContent = `${found.circle} ／ ${found.pn}`;
-  cardNumber.textContent = normalized;
+  cardNumber.textContent = normalizeNumber(found.number);
   resultCard.style.display = "block";
-  renderIsland(cardIsland, detectRow(normalized), normalized);
  } else {
   resultCard.style.display = "block";
   cardPN.textContent = "";
   cardNumber.textContent = "該当なし";
-  cardIsland.innerHTML = "";
  }
 }
 searchBtn.addEventListener("click", doSearch);
 searchBox.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
-clearBtn.addEventListener("click", () => {
- searchBox.value = "";
- resultCard.style.display = "none";
- cardIsland.innerHTML = "";
-});
+clearBtn.addEventListener("click", () => { searchBox.value = ""; resultCard.style.display = "none"; });
