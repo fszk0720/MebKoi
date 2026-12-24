@@ -38,25 +38,47 @@ function normalizeNumber(num) {
    CSV 読み込み
 =========================== */
 
+/* CSVをヘッダー名で読み込み、group列の実データを保持 */
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (c === "," && !quoted) { row.push(field); field = ""; }
+    else if ((c === "\n" || c === "\r") && !quoted) {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); if (row.some(v => v.trim())) rows.push(row);
+      row = []; field = "";
+    } else field += c;
+  }
+  row.push(field);
+  if (row.some(v => v.trim())) rows.push(row);
+  return rows;
+}
 fetch("circle.csv")
-  .then(r => r.text())
+  .then(r => { if (!r.ok) throw new Error(`CSV読み込み失敗: ${r.status}`); return r.text(); })
   .then(text => {
-    const lines = text.trim().split("\n");
-    lines[0] = lines[0].replace(/^\uFEFF/, "");
-    lines.shift();
-
-    circleData = lines.map(line => {
-      const [circle, pn, number, group] = line.split(",");
-      return {
-        circle: circle.trim(),
-        pn: pn.trim(),
-        number: normalizeNumber(number.trim()),
-        group: (group || "みんなの父水").trim()
-      };
-    });
-
+    const rows = parseCSV(text);
+    const headers = (rows.shift() || []).map(v => v.trim().toLowerCase());
+    const col = (name, fallback) => {
+      const i = headers.indexOf(name);
+      return i >= 0 ? i : fallback;
+    };
+    const ci = col("circle", 0), pi = col("pn", 1), ni = col("number", 2);
+    const gi = headers.indexOf("group");
+    circleData = rows.map(row => ({
+      circle: (row[ci] || "").trim(),
+      pn: (row[pi] || "").trim(),
+      number: normalizeNumber((row[ni] || "").trim()),
+      group: gi >= 0 ? (row[gi] || "").trim() : ""
+    })).filter(item => item.circle || item.pn || item.number);
     renderTables();
-  });
+  })
+  .catch(error => console.error(error));
 
 /* 一覧表：各ブロックに「あ行」のデータのみ表示 */
 function renderTables() {
@@ -64,7 +86,7 @@ function renderTables() {
   const aKana = "あいうえお";
   document.querySelectorAll(".event-block tbody").forEach(t => t.replaceChildren());
   circleData.forEach(item => {
-    const index = groups.indexOf(item.group);
+    const index = groups.indexOf(item.group || "みんなの父水");
     if (index < 0 || !aKana.includes(item.number[0])) return;
     const tbody = document.getElementById(`table_${index}_a`);
     const tr = document.createElement("tr");
