@@ -155,20 +155,6 @@ h1 {
   font-weight: bold;
 }
 
-/* ===========================
-   告知画像を作るボタン
-=========================== */
-
-.go-notice-btn {
-  display: block;
-  margin: 20px auto 0;
-  padding: 12px 20px;
-  background: #c94f4f;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
 
 /* ===========================
    一覧表
@@ -211,3 +197,6 @@ td {
 tr:nth-child(even) {
   background: #f5f9fc;
 }
+/* 4つの一覧ブロック */
+.event-block { margin: 35px auto 55px; padding: 10px 0 20px; width: 96%; border: 2px solid #a3cce9; border-radius: 8px; }
+.event-title { color: #264a6e; font-size: 26px; margin: 18px 0; }

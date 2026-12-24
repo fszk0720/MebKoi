@@ -5,7 +5,6 @@ console.log("JS OK");
 =========================== */
 
 let circleData = [];
-let currentCircleData = null;
 
 /* ===========================
    要素取得
@@ -20,7 +19,6 @@ const cardPN = document.getElementById("cardPN");
 const cardNumber = document.getElementById("cardNumber");
 const cardIsland = document.getElementById("cardIsland");
 
-const openNoticeTabBtn = document.getElementById("openNoticeTabBtn");
 
 /* ===========================
    番号統一（全角→半角、ゼロ埋め）
@@ -45,11 +43,12 @@ fetch("circle.csv")
     lines.shift();
 
     circleData = lines.map(line => {
-      const [circle, pn, number] = line.split(",");
+      const [circle, pn, number, group] = line.split(",");
       return {
         circle: circle.trim(),
         pn: pn.trim(),
-        number: normalizeNumber(number.trim())
+        number: normalizeNumber(number.trim()),
+        group: (group || "みんなの父水").trim()
       };
     });
 
@@ -65,7 +64,12 @@ const islandSets = {
   "か": ["か","き","く","け","こ"],
   "さ": ["さ","し","す","せ","そ"],
   "た": ["た","ち","つ","て","と"],
-  "な": ["な","に","ぬ","ね","の"]
+  "な": ["な","に","ぬ","ね","の"],
+  "は": ["は","ひ","ふ","へ","ほ"],
+  "ま": ["ま","み","む","め","も"],
+  "や": ["や","ゆ","よ"],
+  "ら": ["ら","り","る","れ","ろ"],
+  "わ": ["わ","を","ん"]
 };
 
 const headToIslandKey = {
@@ -73,7 +77,12 @@ const headToIslandKey = {
   "か":"か","き":"か","く":"か","け":"か","こ":"か",
   "さ":"さ","し":"さ","す":"さ","せ":"さ","そ":"さ",
   "た":"た","ち":"た","つ":"た","て":"た","と":"た",
-  "な":"な","に":"な","ぬ":"な","ね":"な","の":"な"
+  "な":"な","に":"な","ぬ":"な","ね":"な","の":"な",
+  "は":"は","ひ":"は","ふ":"は","へ":"は","ほ":"は",
+  "ま":"ま","み":"ま","む":"ま","め":"ま","も":"ま",
+  "や":"や","ゆ":"や","よ":"や",
+  "ら":"ら","り":"ら","る":"ら","れ":"ら","ろ":"ら",
+  "わ":"わ","を":"わ","ん":"わ"
 };
 
 function detectRow(number) {
@@ -125,27 +134,20 @@ function renderIsland(container, rowSet, highlight) {
 =========================== */
 
 function renderTables() {
-  const groups = {
-    "あ": document.getElementById("table_a"),
-    "か": document.getElementById("table_k"),
-    "さ": document.getElementById("table_s"),
-    "た": document.getElementById("table_t"),
-    "な": document.getElementById("table_n")
-  };
-
-  Object.values(groups).forEach(t => t.innerHTML = "");
-
+  const groupNames = ["みんなの父水", "大人の父水壱", "大人の父水弐", "大人の父水参"];
+  const rowKeys = {"あ":"a", "か":"k", "さ":"s", "た":"t", "な":"n", "は":"h", "ま":"m", "や":"y", "ら":"r", "わ":"w"};
+  document.querySelectorAll(".event-block tbody").forEach(t => t.innerHTML = "");
   circleData.forEach(item => {
-    const key = headToIslandKey[item.number[0]];
-    const tbody = groups[key];
-    if (!tbody) return;
-
+    const groupIndex = groupNames.indexOf(item.group);
+    const key = rowKeys[headToIslandKey[item.number[0]]];
+    if (groupIndex < 0 || !key) return;
+    const tbody = document.getElementById(`table_${groupIndex}_${key}`);
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${item.circle}</td>
-      <td>${item.pn}</td>
-      <td>${item.number}</td>
-    `;
+    [item.circle, item.pn, item.number].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
     tbody.appendChild(tr);
   });
 }
@@ -155,86 +157,26 @@ function renderTables() {
 =========================== */
 
 function doSearch() {
-  const keyword = searchBox.value.trim().toLowerCase();
-
-  if (!keyword) {
-    resultCard.style.display = "none";
-    openNoticeTabBtn.style.display = "none";
-    currentCircleData = null;
-    return;
-  }
-
-  const found = circleData.find(item =>
-    item.circle.toLowerCase().includes(keyword) ||
-    item.pn.toLowerCase().includes(keyword)
-  );
-
-  if (found) {
-    const normalized = normalizeNumber(found.number);
-    const rowSet = detectRow(normalized);
-
-    cardPN.textContent = `${found.circle} ／ ${found.pn}`;
-    cardNumber.textContent = normalized;
-    resultCard.style.display = "block";
-    openNoticeTabBtn.style.display = "block";
-
-    renderIsland(cardIsland, rowSet, normalized);
-
-    currentCircleData = {
-      circle: found.circle,
-      pn: found.pn,
-      number: normalized,
-      rowSet: rowSet
-    };
-
-  } else {
-    resultCard.style.display = "block";
-    cardPN.textContent = "";
-    cardNumber.textContent = "該当なし";
-    cardIsland.innerHTML = "";
-    openNoticeTabBtn.style.display = "none";
-    currentCircleData = null;
-  }
-}
-
-searchBtn.addEventListener("click", doSearch);
-searchBox.addEventListener("keydown", e => {
-  if (e.key === "Enter") doSearch();
-});
-
-/* ===========================
-   クリア
-=========================== */
-
-clearBtn.addEventListener("click", () => {
-  searchBox.value = "";
-  resultCard.style.display = "none";
-  openNoticeTabBtn.style.display = "none";
+ const keyword = searchBox.value.trim().toLowerCase();
+ if (!keyword) { resultCard.style.display = "none"; return; }
+ const found = circleData.find(item => item.circle.toLowerCase().includes(keyword) || item.pn.toLowerCase().includes(keyword));
+ if (found) {
+  const normalized = normalizeNumber(found.number);
+  cardPN.textContent = `${found.circle} ／ ${found.pn}`;
+  cardNumber.textContent = normalized;
+  resultCard.style.display = "block";
+  renderIsland(cardIsland, detectRow(normalized), normalized);
+ } else {
+  resultCard.style.display = "block";
+  cardPN.textContent = "";
+  cardNumber.textContent = "該当なし";
   cardIsland.innerHTML = "";
-  currentCircleData = null;
-});
-
-/* ===========================
-   ポップアップで notice.html を開く
-=========================== */
-
-openNoticeTabBtn.addEventListener("click", () => {
-  if (!currentCircleData) return;
-
-  const params = new URLSearchParams({
-    circle: currentCircleData.circle,
-    pn: currentCircleData.pn,
-    number: currentCircleData.number
-  });
-
-  const w = 900;
-  const h = 900;
-  const left = (window.screen.width - w) / 2;
-  const top = (window.screen.height - h) / 2;
-
-  window.open(
-    "notice.html?" + params.toString(),
-    "noticePopup",
-    `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
-  );
+ }
+}
+searchBtn.addEventListener("click", doSearch);
+searchBox.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
+clearBtn.addEventListener("click", () => {
+ searchBox.value = "";
+ resultCard.style.display = "none";
+ cardIsland.innerHTML = "";
 });
