@@ -6,6 +6,7 @@ console.log("JS OK");
 
 let circleData = [];
 
+
 /* ===========================
    要素取得
 =========================== */
@@ -17,6 +18,8 @@ const clearBtn = document.getElementById("clearBtn");
 const resultCard = document.getElementById("resultCard");
 const cardPN = document.getElementById("cardPN");
 const cardNumber = document.getElementById("cardNumber");
+const cardGroup = document.getElementById("cardGroup");
+
 
 
 
@@ -55,23 +58,15 @@ fetch("circle.csv")
     renderTables();
   });
 
-const headToIslandKey = {};
-const kanaRows = {"あ":"あいうえお","か":"かきくけこ","さ":"さしすせそ","た":"たちつてと","な":"なにぬねの","は":"はひふへほ","ま":"まみむめも","や":"やゆよ","ら":"らりるれろ","わ":"わをん"};
-Object.entries(kanaRows).forEach(([key, chars]) => { for (const char of chars) headToIslandKey[char] = key; });
-
-/* ===========================
-   一覧表描画
-=========================== */
-
+/* 一覧表：各ブロックに「あ行」のデータのみ表示 */
 function renderTables() {
-  const groupNames = ["みんなの父水", "大人の父水壱", "大人の父水弐", "大人の父水参"];
-  const rowKeys = {"あ":"a", "か":"k", "さ":"s", "た":"t", "な":"n", "は":"h", "ま":"m", "や":"y", "ら":"r", "わ":"w"};
-  document.querySelectorAll(".event-block tbody").forEach(t => t.innerHTML = "");
+  const groups = ["みんなの父水", "大人の父水壱", "大人の父水弐", "大人の父水参"];
+  const aKana = "あいうえお";
+  document.querySelectorAll(".event-block tbody").forEach(t => t.replaceChildren());
   circleData.forEach(item => {
-    const groupIndex = groupNames.indexOf(item.group);
-    const key = rowKeys[headToIslandKey[item.number[0]]];
-    if (groupIndex < 0 || !key) return;
-    const tbody = document.getElementById(`table_${groupIndex}_${key}`);
+    const index = groups.indexOf(item.group);
+    if (index < 0 || !aKana.includes(item.number[0])) return;
+    const tbody = document.getElementById(`table_${index}_a`);
     const tr = document.createElement("tr");
     [item.circle, item.pn, item.number].forEach(value => {
       const td = document.createElement("td");
@@ -81,25 +76,18 @@ function renderTables() {
     tbody.appendChild(tr);
   });
 }
-
-/* ===========================
-   検索処理
-=========================== */
-
 function doSearch() {
- const keyword = searchBox.value.trim().toLowerCase();
- if (!keyword) { resultCard.style.display = "none"; return; }
- const found = circleData.find(item => item.circle.toLowerCase().includes(keyword) || item.pn.toLowerCase().includes(keyword));
- if (found) {
-  cardPN.textContent = `${found.circle} ／ ${found.pn}`;
-  cardNumber.textContent = normalizeNumber(found.number);
+  const keyword = searchBox.value.trim().toLowerCase();
+  if (!keyword) { resultCard.style.display = "none"; return; }
+  const found = circleData.find(item => item.circle.toLowerCase().includes(keyword) || item.pn.toLowerCase().includes(keyword));
   resultCard.style.display = "block";
- } else {
-  resultCard.style.display = "block";
-  cardPN.textContent = "";
-  cardNumber.textContent = "該当なし";
- }
+  cardPN.textContent = found ? `${found.circle} ／ ${found.pn}` : "";
+  cardNumber.textContent = found ? normalizeNumber(found.number) : "該当なし";
+  cardGroup.textContent = found ? found.group : "";
 }
 searchBtn.addEventListener("click", doSearch);
 searchBox.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
-clearBtn.addEventListener("click", () => { searchBox.value = ""; resultCard.style.display = "none"; });
+clearBtn.addEventListener("click", () => {
+  searchBox.value = "";
+  resultCard.style.display = "none";
+});
