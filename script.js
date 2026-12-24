@@ -63,18 +63,18 @@ fetch("circle.csv")
   .then(r => { if (!r.ok) throw new Error(`CSV読み込み失敗: ${r.status}`); return r.text(); })
   .then(text => {
     const rows = parseCSV(text);
-    const headers = (rows.shift() || []).map(v => v.trim().toLowerCase());
+    const headers = (rows.shift() || []).map(v => v.replace(/^\uFEFF/, "").trim().toLowerCase());
     const col = (name, fallback) => {
       const i = headers.indexOf(name);
       return i >= 0 ? i : fallback;
     };
     const ci = col("circle", 0), pi = col("pn", 1), ni = col("number", 2);
-    const gi = headers.indexOf("group");
+    const gi = headers.findIndex(h => h.replace(/[\s＿_\-]/g, "") === "group");
     circleData = rows.map(row => ({
       circle: (row[ci] || "").trim(),
       pn: (row[pi] || "").trim(),
       number: normalizeNumber((row[ni] || "").trim()),
-      group: gi >= 0 ? (row[gi] || "").trim() : ""
+      group: (row[gi >= 0 ? gi : 3] || "").trim()
     })).filter(item => item.circle || item.pn || item.number);
     renderTables();
   })
@@ -105,7 +105,7 @@ function doSearch() {
   resultCard.style.display = "block";
   cardPN.textContent = found ? `${found.circle} ／ ${found.pn}` : "";
   cardNumber.textContent = found ? normalizeNumber(found.number) : "該当なし";
-  cardGroup.textContent = found ? found.group : "";
+  cardGroup.textContent = found ? (found.group || "（CSVのgroupが空欄、または取得できません）") : "";
 }
 searchBtn.addEventListener("click", doSearch);
 searchBox.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
